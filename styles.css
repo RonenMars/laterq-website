@@ -32,7 +32,7 @@
 }
 
 :root {
-  color-scheme: dark light;
+  color-scheme: dark;
 
   /* tokens */
   --night: #0F0E2E;
@@ -60,7 +60,7 @@
   --link-underline: var(--magenta);
   --action: var(--magenta);
   --action-hover: var(--hotpink);
-  --on-action: var(--night);
+  --on-action: #FFFFFF;
   --focus: var(--neon);
   --job: var(--amber);
   --job-border: rgb(248 184 56 / 0.4);
@@ -79,28 +79,27 @@
   --section-pad: 64px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #F7F4FC;
-    --surface: #EEE7F9;
-    --card: #FFFFFF;
-    --line: #D6CCEA;
-    --rail: #6A3FC0;
-    --text: #0F0E2E;
-    --text-2: #5B4E72;
-    --link: #7A1FA2;
-    --link-underline: #B5009A;
-    --action: #B5009A;
-    --action-hover: #97007F;
-    --on-action: #FFFFFF;
-    --focus: #2A720A;
-    --job: #8A5300;
-    --job-border: rgb(138 83 0 / 0.35);
-    --code-bg: #EEE7F9;
-    --shadow: 0 12px 32px -12px rgb(15 14 46 / 0.14);
-    --sel-bg: #B5009A;
-    --sel-text: #FFFFFF;
-  }
+:root.light {
+  color-scheme: light;
+  --bg: #F7F4FC;
+  --surface: #EEE7F9;
+  --card: #FFFFFF;
+  --line: #D6CCEA;
+  --rail: #6A3FC0;
+  --text: #0F0E2E;
+  --text-2: #5B4E72;
+  --link: #7A1FA2;
+  --link-underline: #B5009A;
+  --action: #B5009A;
+  --action-hover: #97007F;
+  --on-action: #FFFFFF;
+  --focus: #2A720A;
+  --job: #8A5300;
+  --job-border: rgb(138 83 0 / 0.35);
+  --code-bg: #EEE7F9;
+  --shadow: 0 12px 32px -12px rgb(15 14 46 / 0.14);
+  --sel-bg: #B5009A;
+  --sel-text: #FFFFFF;
 }
 
 /* Parts that are dark in both themes: nav, footer, hero art panel, terminal blocks. */
@@ -296,6 +295,27 @@ code {
   text-underline-offset: 6px;
 }
 .links .icon { width: 16px; height: 16px; }
+.nav nav { margin-left: auto; }
+
+/* Light / Dark toggle: moon in dark, sun in light. Hidden until the head script sets a theme (no JS, no toggle). */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--magenta); }
+.theme-toggle .icon { width: 18px; height: 18px; }
+.theme-toggle .i-sun, .light .theme-toggle .i-moon { display: none; }
+.light .theme-toggle .i-sun { display: block; }
+:root:not(.light):not(.dark) .theme-toggle { display: none; }
 @media (max-width: 379px) {
   .nav-home img { height: 22px; }
   .links { gap: 12px; }
@@ -309,7 +329,7 @@ code {
   background: var(--action);
   color: var(--on-action);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-size: 1.1875rem; /* 19px bold = large text: white on magenta 3.79:1 passes AA */
   font-weight: 700;
   line-height: 1.3;
   padding: 14px 24px;
@@ -351,10 +371,10 @@ code {
   .hero-text {
     grid-template-columns: repeat(12, 1fr);
     column-gap: var(--gutter);
-    align-items: end;
+    align-items: center;
   }
   .hero-copy { grid-column: 1 / 9; }
-  .hero-cta { grid-column: 9 / 13; flex-direction: column; align-items: flex-start; }
+  .hero-cta { grid-column: 9 / 13; flex-direction: column; align-items: center; }
 }
 
 /* Stage rail */
