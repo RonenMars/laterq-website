@@ -14,6 +14,19 @@ colors:
   hotpink: "#F008E8"
   neon: "#88F838"
   amber: "#F8B838"
+  light-bg: "#F7F4FC"
+  light-surface: "#EEE7F9"
+  light-card: "#FFFFFF"
+  light-line: "#D6CCEA"
+  light-rail: "#6A3FC0"
+  light-ink: "#0F0E2E"
+  light-haze: "#5B4E72"
+  light-link: "#7A1FA2"
+  light-action: "#B5009A"
+  light-action-hover: "#97007F"
+  light-on-action: "#FFFFFF"
+  light-focus: "#2A720A"
+  light-job: "#8A5300"
 typography:
   display:
     fontFamily: "Archivo, system-ui, sans-serif"
@@ -86,9 +99,22 @@ components:
   button-primary-hover:
     backgroundColor: "{colors.hotpink}"
     textColor: "{colors.night}"
+  button-primary-light:
+    backgroundColor: "{colors.light-action}"
+    textColor: "{colors.light-on-action}"
+    rounded: "{rounded.md}"
+    padding: "14px 24px"
+  button-primary-light-hover:
+    backgroundColor: "{colors.light-action-hover}"
+    textColor: "{colors.light-on-action}"
   job-card:
     backgroundColor: "{colors.night}"
     textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "32px"
+  job-card-light:
+    backgroundColor: "{colors.light-card}"
+    textColor: "{colors.light-ink}"
     rounded: "{rounded.lg}"
     padding: "32px"
   terminal-block:
@@ -114,7 +140,8 @@ Mode: three **Read**-mode pages with a **Persuade** first viewport on the home p
 The reader is a developer deciding whether to trust a tool with their Mac, so the copy is the product; the design's job is to make dense, careful technical prose easy to scan and the commands easy to copy.
 Expression is spent in three places only: the hero, the job-type cards and the terminal blocks. Everything else is quiet.
 
-One theme: dark. It is the brand (the logo is a night scene), and the use scene is a developer's evening queue. No light mode.
+Two themes, chosen by `prefers-color-scheme`. **Dark is the default and the brand**: the logo is a night scene, and the use scene is a developer's evening queue. Light is the alternative for readers whose system asks for it (see "Light theme" under Colors).
+Some parts are dark in both themes, because they are the brand's night and the artwork lives on it: the nav bar, the footer, the hero art panel and the terminal blocks.
 
 Build: three hand-written HTML files (`index.html`, `install.html`, `faq.html`), one CSS file, one ~20-line JS file for the copy buttons, self-hosted fonts and images.
 **Nothing here needs a framework or a build step.** The content is three short Markdown files; convert them to HTML once by hand. The site works fully with JS off (copy buttons simply do not render).
@@ -135,7 +162,7 @@ Page titles: `laterq: Run Claude Code jobs on your Mac at a set time`, `Install 
 
 ## Colors
 
-Every value was sampled from `~/dev/laterq/assets/laterq.png` (1280×640) with a median-cut quantize of the whole image plus hue-band counts of saturated pixels (S ≥ 0.55, V ≥ 0.6), rounded to the dominant 8-step bucket.
+Every dark value was sampled from the original logo, `~/dev/laterq/assets/laterq.png` (1280×640), with a median-cut quantize of the whole image plus hue-band counts of saturated pixels (S ≥ 0.55, V ≥ 0.6), rounded to the dominant 8-step bucket.
 
 | Token | Hex | Sampled from | Used for |
 |---|---|---|---|
@@ -183,6 +210,60 @@ Normal text needs 4.5:1, large text (≥24px, or ≥18.66px bold) 3:1.
 
 Forbidden pair: `ink` on `magenta` is 3.57:1. The primary button is dark text on magenta, never white.
 Non-text: `violet` on `night` is 3.17:1 (passes 3:1); `violet` on `dusk` is 2.94:1, so violet must not be the only boundary of anything interactive placed on `dusk`.
+
+### Light theme
+
+The logo's neon colours fail on a light page (raw `magenta` on white 3.79:1, `neon` on `light-bg` 1.24:1, `amber` 1.62:1), so light mode uses darker variants of the same three hues, still recognisably magenta, green and amber.
+Backgrounds are lavender-tinted, not pure white, so the page still belongs to the purple world.
+
+Implementation: components reference **roles** (CSS custom properties), never raw tokens. `:root` holds the dark values; `@media (prefers-color-scheme: light)` overrides them. Where this spec names a dark token for a component (say "`dusk` background"), it means that token's role, and light mode takes the light column.
+
+| Role | Dark | Light | Light value derived from |
+|---|---|---|---|
+| `--bg` page | `night` `#0F0E2E` | `light-bg` `#F7F4FC` | `night`'s hue, near white |
+| `--surface` alternate sections | `dusk` `#1E0E48` | `light-surface` `#EEE7F9` | `dusk`'s hue, light |
+| `--card` cards, inbox panel, door layers | `night` `#0F0E2E` | `light-card` `#FFFFFF` | |
+| `--line` decorative borders | `line` `#381A7E` | `light-line` `#D6CCEA` | `line`'s hue, light |
+| `--rail` pipeline rail, card hover border | `violet` `#7848C8` | `light-rail` `#6A3FC0` | `violet`, darkened |
+| `--text` | `ink` `#F8F8F8` | `light-ink` `#0F0E2E` | `night` itself |
+| `--text-2` secondary | `haze` `#B4A7BF` | `light-haze` `#5B4E72` | `haze`'s hue, darkened |
+| `--link` | `orchid` `#E0B0F0` | `light-link` `#7A1FA2` | `orchid`'s hue, darkened |
+| `--link-underline`, nav marker | `magenta` | `light-action` | |
+| `--action` button fill | `magenta` `#F000C8` | `light-action` `#B5009A` | `magenta`, darkened |
+| `--action-hover` | `hotpink` `#F008E8` | `light-action-hover` `#97007F` | `magenta`, darker still |
+| `--on-action` button text | `night` | `light-on-action` `#FFFFFF` | |
+| `--focus` focus ring | `neon` `#88F838` | `light-focus` `#2A720A` | `neon`, darkened |
+| `--job` job accent: icons, bullets, lead-ins | `amber` `#F8B838` | `light-job` `#8A5300` | `amber`, darkened |
+| `--job-border` | `amber` at 40% | `light-job` at 35% | |
+| `--code-bg` inline code | `dusk` (on `night`), `night` (on `dusk`) | `light-surface` (on `light-bg`), `light-card` (on `light-surface`) | |
+
+Fixed in both themes (they never take the light column): nav, footer, hero art panel and terminal blocks all use the dark tokens, so their contrast is the dark table's.
+
+#### Light contrast (every text/background pair light mode uses)
+
+| Text | `light-bg` | `light-surface` | `light-card` | AA normal |
+|---|---|---|---|---|
+| `light-ink` | 17.19 | 15.53 | 18.71 | Pass |
+| `light-haze` | 6.95 | 6.28 | 7.56 | Pass |
+| `light-link` | 7.58 | 6.85 | 8.25 | Pass |
+| `light-job` | 5.82 | 5.25 | 6.33 | Pass |
+| `light-action` (as text, if ever) | 5.62 | 5.08 | 6.12 | Pass |
+| `light-focus` (as text, if ever) | 5.50 | 4.97 | 5.98 | Pass |
+
+| Text | Background | Ratio | AA normal |
+|---|---|---|---|
+| `light-on-action` `#FFFFFF` | `light-action` (button) | 6.12 | Pass |
+| `light-on-action` `#FFFFFF` | `light-action-hover` | 8.01 | Pass |
+| `#FFFFFF` | `light-action` (selection) | 6.12 | Pass |
+
+Non-text (needs 3:1): `light-focus` ring 5.50 / 4.97 / 5.98 and `light-rail` 6.26 / 5.65 / 6.81 on bg / surface / card, all pass. `light-line` is 1.41:1 and stays decorative.
+
+**Forbidden in light mode:**
+
+- Any raw dark accent as text or meaningful mark on a light background: `magenta` (3.48:1 on `light-bg`), `hotpink`, `neon` (1.24:1), `amber` (1.62:1), `haze` (2.09:1), `orchid` (1.66:1).
+- `light-on-action` white on raw `magenta` (3.79:1): the light button is white on `light-action`, never on the logo magenta.
+- `light-line` as the only boundary of anything interactive.
+- The wordmark SVG on any light background: its "later" is `#FFFFFF` and its underscore `#88FF38` (1.18:1 on `light-bg`). It only ever sits on the nav and footer, which are `night` in both themes, so no dark-ink variant is needed and the artwork is never recoloured.
 
 ### Named rules
 
@@ -250,7 +331,8 @@ Surfaces alternate by section on the home page (`night`, then `dusk`, then `nigh
 
 1. **Nav** (component below).
 2. **Hero.** Mobile: the art-directed logo crop (see Assets) full width; below it the headline as `h1`, the subhead as a lede in `ink`, then the primary button "Read the code on GitHub" and "MIT licensed." in `haze` small text beside it (below it on mobile).
-   Desktop (`lg`): the full 1280×640 logo spans the 12 columns at the top of the viewport (never wider than 1280 CSS px), the headline and subhead sit below it in columns 1–8, the button and licence line in columns 9–12, bottom-aligned with the subhead.
+   Desktop (`lg`): the full banner (2:1) spans the 12 columns at the top of the viewport (never wider than 1280 CSS px), the headline and subhead sit below it in columns 1–8, the button and licence line in columns 9–12, bottom-aligned with the subhead.
+   In light mode the art sits in a `night` panel (`rounded.lg`, `overflow: hidden`, the sky glow inside it) on the light page: the art is never recoloured, filtered or inverted. The headline, subhead and button below it take the light roles.
    The headline, not the art, must be readable in the first viewport at 1440×900: logo height ≈ 590px at 1184px wide, so cap the logo at `max-height: 56vh` with `object-fit: cover; object-position: 30% 50%` (keeps the wordmark and main robot), leaving room for the headline.
 3. **What it does** (`h2`, surface `dusk`). Two paragraphs of prose. The first paragraph's four problem sentences stay as one paragraph. Single column, 68ch, left-aligned in columns 1–8 on desktop. No illustration.
 4. **How it works** (`h2`, surface `night`). Directly under the `h2`, the line "**Schedule → queue → dispatch.**" is rendered as the stage rail: the three words in the stage-label style (uppercase JetBrains Mono, `haze`), arrows as SVG in `violet`, exactly like the logo's tagline. It is the bold paragraph from the copy, restyled, not new text.
@@ -299,6 +381,7 @@ The page exists to state limits plainly, so **every answer is visible**: no acco
 ## Elevation & Depth
 
 Depth comes from the night: surfaces step lighter as they come forward (`night` → `dusk`), with 1px `line` borders. Not from heavy shadows.
+In light mode the steps run `light-surface` → `light-card` (white comes forward) and the card shadow lightens to `0 12px 32px -12px rgb(15 14 46 / 0.14)`.
 
 - **Card shadow** (job cards, inbox panel, terminal blocks): `0 12px 32px -8px rgb(5 3 20 / 0.6)`. Offset and soft, never a zero-offset halo.
 - **Sky glow:** the hero section only, a single radial gradient behind the logo from `rgb(240 0 200 / 0.10)` at 0% to transparent at 60%, so the logo's edge melts into `night` instead of cutting off. Nowhere else.
@@ -314,17 +397,17 @@ Depth comes from the night: surfaces step lighter as they come forward (`night` 
 
 ### Nav
 
-- A bar 64px tall, `night` background, sticky at the top with a 1px `line` bottom border that appears only once the page has scrolled (CSS `animation-timeline: scroll()` where supported; otherwise always on). No blur.
-- Left: the wordmark-only asset ("later" white, "q" magenta, "_" green, as in the logo), 28px tall, linking to `index.html`, `alt="laterq home"`.
-- Right: three text links: "Install", "FAQ", "GitHub" (GitHub with the `external-link` icon, `aria-hidden`). Body face, 1rem, 500 weight, `ink`; the current page gets `aria-current="page"` and a 2px `magenta` underline 6px below the text.
-- They should fit at 320px wide (estimated: wordmark ~120px at 28px tall + three links ~170px + gaps); verify at build. If they do not, drop the wordmark to 22px before adding a menu button. No JS.
+- A bar 64px tall, `night` background in both themes (it is the wordmark's plate), sticky at the top with a 1px `line` bottom border that appears only once the page has scrolled (CSS `animation-timeline: scroll()` where supported; otherwise always on). No blur.
+- Left: `assets/laterq-logo.svg` (556×118 vector wordmark: "later" `#FFFFFF`, "q" `#F000C5`, "_" `#88FF38`), 28px tall, as an `<img>` linking to `index.html`, `alt="laterq home"`.
+- Right: three text links: "Install", "FAQ", "GitHub" (GitHub with the `external-link` icon, `aria-hidden`). Body face, 1rem, 500 weight, `ink` (dark tokens in both themes, like the bar); the current page gets `aria-current="page"` and a 2px `magenta` underline 6px below the text.
+- They should fit at 320px wide (wordmark 132px at 28px tall + three links ~170px + gaps); verify at build. If they do not, drop the wordmark to 22px before adding a menu button. No JS.
 - A "Skip to content" link is the first focusable element, visible on focus.
 
 ### Hero with the logo
 
-- The logo is an `<img>` inside a `<picture>`: AVIF, then WebP, then PNG; mobile crop below `md`, full art from `md`.
+- The art is an `<img>` inside a `<picture>`, from the master `assets/laterq-banner-1774.png`: AVIF, then WebP, then PNG; mobile crop below `md`, full art from `md`, with `srcset` offering the 1280w and 1774w exports.
 - `alt`: "laterq: a robot points a queue of timed job cards toward its crew, who carry the cards to be dispatched." The wordmark in the art is the site name, so the `alt` starts with it.
-- `width`/`height` attributes set (1280×640, and the crop's own size) so nothing shifts on load; `fetchpriority="high"`, no lazy loading.
+- `width`/`height` attributes set (1774×887, and the crop's 1053×887) so nothing shifts on load; `fetchpriority="high"`, no lazy loading.
 - The image is never overlaid with text: its detail is too busy to hold readable type.
 - Headline, subhead, primary button and "MIT licensed." as described under Home.
 
@@ -332,8 +415,8 @@ Depth comes from the night: surfaces step lighter as they come forward (`night` 
 
 The only button style. Used for the GitHub calls to action.
 
-- `magenta` fill, `night` text (4.93:1), body face 1.0625rem 700, padding 14px 24px, `rounded.md`, trailing `external-link` icon.
-- Hover: `hotpink` fill (5.26:1). Active: translateY(1px). Focus: the focus ring below.
+- Dark: `magenta` fill, `night` text (4.93:1). Light: `light-action` fill, white text (6.12:1). Body face 1.0625rem 700, padding 14px 24px, `rounded.md`, trailing `external-link` icon.
+- Hover: `hotpink` fill (5.26:1); light: `light-action-hover` (8.01:1). Active: translateY(1px). Focus: the focus ring below.
 - It is a link (`<a>`), not a `<button>`, because it navigates.
 
 ### Links
@@ -342,20 +425,20 @@ The only button style. Used for the GitHub calls to action.
 
 ### Focus ring
 
-- Every focusable element: `outline: 2px solid var(--neon); outline-offset: 3px; border-radius` matching the element. 13.84:1 on `night`, 12.82:1 on `dusk`. `:focus-visible` only.
+- Every focusable element: `outline: 2px solid var(--focus); outline-offset: 3px; border-radius` matching the element. Dark `neon`: 13.84:1 on `night`, 12.82:1 on `dusk`. Light `light-focus`: 5.50:1 on `light-bg`, 4.97:1 on `light-surface`, 5.98:1 on `light-card`. Inside the always-dark nav, footer and terminal blocks the ring is `neon` in both themes. `:focus-visible` only.
 
 ### Job-type cards
 
 Echo the logo's job cards: a dark card with an amber edge, a play mark, a name.
 
-- `night` background (the Job types section is `dusk`, so the cards sit one step darker, like the logo's cards against the sky); 1px `amber` border at 40% opacity (`rgb(248 184 56 / 0.4)`), `rounded.lg`, padding 32px (24px on mobile), card shadow.
+- `--card` background (dark: `night`, one step darker than the `dusk` section, like the logo's cards against the sky; light: white on `light-surface`); 1px `amber` border at 40% opacity (`rgb(248 184 56 / 0.4)`), `rounded.lg`, padding 32px (24px on mobile), card shadow.
 - Header row: a 16px `amber` `play` icon (`aria-hidden`), then the `h3`. Job-type identifiers in the `h3` text (`merge-pr`, `push-prs`, `deploy`, `web-test`, `web-accounts`) are set in JetBrains Mono 600 because they are names you type; plain words ("Prompt jobs", "Kinds:", "and") stay in Archivo.
 - Bulleted lists inside cards: bullets are 6px `amber` squares. The bold lead-ins in the kind list ("**web-test**") are mono 600, `amber`.
 - The cards are not links and have no hover state.
 
 ### Terminal block (install commands and the `later` example)
 
-Looks like the laptop screen in the logo.
+Looks like the laptop screen in the logo. Dark in both themes: in light mode it reads as a dark screen set into the light page, and every colour inside it keeps its dark-table contrast.
 
 - Container: `terminal` background, 1px `line` border, `rounded.lg`, card shadow.
 - Title bar: 32px tall, three 10px dots at left in `magenta`, `amber`, `neon` (the logo's terminal has exactly these three), `aria-hidden`. At right, the copy button. No title text.
@@ -376,20 +459,21 @@ As specified under the FAQ page: an anchor index, every answer open, `h2` questi
 
 ### Footer
 
-- `night` background, 1px `line` top border, padding 48px top / 64px bottom.
-- Left: the wordmark asset at 24px, then the stage rail ("SCHEDULE → QUEUE → DISPATCH", stage-label style, `haze`, `aria-hidden` since it repeats the home page's own line).
+- `night` background in both themes, 1px `line` top border, padding 48px top / 64px bottom. Footer text uses the dark tokens in both themes.
+- Left: `assets/laterq-logo-with-subtitle.svg` (the wordmark with its "SCHEDULE → QUEUE → DISPATCH" tagline), 48px tall, `alt="laterq"`. The tagline is part of the artwork, so no separate stage rail is drawn here.
 - Right: the same three links as the nav, in small text.
 - Bottom line: "MIT licensed." in small `haze` text (the copy's own licence line).
 - Nothing else: no newsletter, no social icons, no "made with".
 
 ### Browser surfaces
 
-- `color-scheme: dark` on `:root`, so form controls and scrollbars default dark.
-- `::selection`: `magenta` background, `night` text.
-- `caret-color: var(--neon)`.
-- `scrollbar-color: var(--violet) var(--night)`.
-- `accent-color: var(--magenta)`.
-- Favicon and `theme-color` `#0F0E2E` (see Assets).
+- `color-scheme: dark light` on `:root` (dark first, so a browser with no preference gets dark), with `<meta name="color-scheme" content="dark light">`.
+- `::selection`: dark `magenta` background, `night` text (4.93:1); light `light-action` background, white text (6.12:1).
+- `caret-color: var(--focus)`.
+- `scrollbar-color`: dark `violet` on `night`; light `light-rail` on `light-bg`.
+- `accent-color: var(--action)`.
+- `theme-color`: two meta tags, `media="(prefers-color-scheme: dark)"` and `media="(prefers-color-scheme: light)"`, both `#0F0E2E`, because the browser chrome meets the nav bar, which is `night` in both themes.
+- Favicon: see Assets.
 
 ### Motion
 
@@ -408,13 +492,23 @@ Minimal. One authored moment, plus state feedback.
 
 ### Assets
 
-Needed, beyond the logo itself:
+Committed in `assets/` (the sources; derived exports are made at build):
 
-1. **Logo, web formats.** From `laterq.png`: `laterq-1280.avif`, `laterq-1280.webp` (cwebp, q 82) and the PNG as fallback. If a higher-resolution master of the art exists, export 2560×1280 too, for retina desktop; **ask the owner** whether one exists. Without it, the 1280px art shows at 1× on retina screens; accept that rather than upscale.
-2. **Mobile hero crop.** The region x 0–760, y 0–640 of the logo (760×640): wordmark, tagline, terminal and the main robot with its job list. Exported as AVIF/WebP/PNG. Same artwork, cropped, not redrawn.
-3. **Wordmark only**, for nav and footer: "later" in white, "q" in magenta, "_" in green, exactly as in the logo. Best: an SVG traced or redrawn by the owner from the logo's lettering. Fallback until then: the logo's top-left region (x 55–470, y 20–110, 415×90) with the `night` background keyed out to transparency, at 1×, which will be soft on retina (checked: this box holds the whole wordmark without clipping). **This is the one asset that needs the owner**; flag it before build.
+- `assets/laterq-banner-1774.png`: the hero master, 1774×887, the logo art with the laptop's third-party mark painted out.
+- `assets/laterq-logo.svg`: the vector wordmark "laterq_", 556×118. Nav.
+- `assets/laterq-logo-with-subtitle.svg`: the wordmark plus the "SCHEDULE → QUEUE → DISPATCH" tagline, 556×160. Footer.
+
+**No Apple mark or any other third-party mark may appear in any asset**, now or later. Not used, and not to be added: `laterq-cyberpunk-banner.svg` (a 2.7 MB pixel trace that still shows the Apple logo).
+
+The SVGs' colours differ from the tokens by a shade: `#88FF38` against `neon` `#88F838`, `#F000C5` against `magenta` `#F000C8` (the subtitle SVG also uses `#F5F0FF` for the tagline and `#DB34E9` for its arrows). Keep the artwork as it is; the tokens stay as sampled. The difference is not visible side by side.
+
+To produce at build, or by hand:
+
+1. **Hero, web formats.** From the 1774 master: 1280w and 1774w (the master is a 1.39× retina source; there is no 2560 master, and nothing is upscaled), each as AVIF, WebP (cwebp, q 82) and PNG.
+2. **Mobile hero crop.** The box x 0–760, y 0–640 from the 1280 version, scaled ×1.3859 onto the master: x 0–1053, y 0–887 (1053×887). Wordmark, tagline, terminal and the main robot with its job list. Same artwork, cropped, not redrawn; AVIF/WebP/PNG.
+3. **Wordmark:** use the committed SVGs as they are, no export needed.
 4. **Favicon:** a hand-written SVG, the "q_" pair: a `neon` "q" and underscore on a `night` rounded square (the wordmark's last letter and its cursor). Plus a 180×180 PNG `apple-touch-icon` rendered from it.
-5. **Open Graph / social card:** the logo PNG as is (1280×640, 2:1) with `og:image:alt` matching the hero `alt`. No separate card.
+5. **Open Graph / social card:** the 1280w PNG export of the banner (1280×640, 2:1) with `og:image:alt` matching the hero `alt`. No separate card.
 6. **Icons:** the eight Lucide icons listed under Shapes, inlined as SVG.
 7. **Fonts:** WOFF2 Latin subsets of Archivo (roman + italic), Atkinson Hyperlegible Next and JetBrains Mono, self-hosted with their OFL licence files.
 
@@ -425,8 +519,8 @@ Leave out:
 - The logos or marks of Claude, Codex, Cursor, Cloudflare, GitHub or Apple: the copy names them in text, and text is enough.
 - Emoji and Unicode symbols standing in for icons (the `→` arrows in the stage rail are SVG, not glyphs).
 - Testimonials, star counts, badges, usage metrics: none are in the copy.
+- Any Apple or other third-party mark in any image.
 - Third-party scripts, font CDNs, and analytics (none were asked for; add analytics later as a separate decision).
-- A light theme.
 
 ## Do's and Don'ts
 
@@ -440,7 +534,9 @@ Leave out:
 
 ### Don't
 
-- Don't put white text on magenta (3.57:1).
+- Don't put white text on raw magenta (3.57:1 dark, 3.79:1 on the light button's white): dark buttons are `night` on `magenta`, light buttons are white on `light-action`.
+- Don't use the raw neon accents as text on the light theme's backgrounds; use their light variants.
+- Don't recolour, invert or filter the hero art or the wordmark for light mode.
 - Don't put any text on the logo art.
 - Don't use eyebrows, kickers or section numbers (the install steps keep their numbers because they are a sequence).
 - Don't make the job-type section an equal grid of identical cards; size cards by their content.
