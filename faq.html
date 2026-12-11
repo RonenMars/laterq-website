@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · laterq</title>
+<meta name="description" content="A launchd queue that runs Claude Code jobs on your Mac at a set time.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F0E2E">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0F0E2E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FAQ · laterq">
+<meta property="og:description" content="A launchd queue that runs Claude Code jobs on your Mac at a set time.">
+<meta property="og:url" content="https://laterq.dev/faq.html">
+<meta property="og:image" content="https://laterq.dev/assets/img/hero-1280.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="laterq: a robot points a queue of timed job cards toward its crew, who carry the cards to be dispatched.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/archivo-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="copy.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav on-night">
+  <div class="wrap">
+    <a class="nav-home" href="index.html"><img src="assets/laterq-logo.svg" alt="laterq home" width="556" height="118"></a>
+    <nav aria-label="Main">
+      <ul class="links">
+        <li><a href="install.html">Install</a></li>
+        <li><a href="faq.html" aria-current="page">FAQ</a></li>
+        <li><a href="https://github.com/RonenMars/laterq">GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-external-link"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="prose page-head">
+      <h1>FAQ</h1>
+      <nav aria-label="Questions">
+        <ul class="faq-index">
+          <li><a href="#does-it-run-on-linux-or-windows">Does it run on Linux or Windows?</a></li>
+          <li><a href="#can-a-team-share-one-queue">Can a team share one queue?</a></li>
+          <li><a href="#can-i-use-it-as-is">Can I use it as is?</a></li>
+          <li><a href="#is-it-safe-to-let-other-agents-queue-jobs">Is it safe to let other agents queue jobs?</a></li>
+          <li><a href="#can-a-prompt-job-push-merge-or-deploy">Can a prompt job push, merge or deploy?</a></li>
+          <li><a href="#what-does-a-web-job-see">What does a web job see?</a></li>
+          <li><a href="#what-happens-if-my-repos-hooks-need-the-network">What happens if my repo's hooks need the network?</a></li>
+          <li><a href="#what-happens-if-a-job-needs-me-mid-run">What happens if a job needs me mid-run?</a></li>
+          <li><a href="#does-it-retry-failed-jobs">Does it retry failed jobs?</a></li>
+          <li><a href="#is-the-mcp-door-required">Is the MCP door required?</a></li>
+          <li><a href="#what-is-the-licence">What is the licence?</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="prose page-body">
+      <section class="qa" aria-labelledby="does-it-run-on-linux-or-windows">
+        <h2 id="does-it-run-on-linux-or-windows">Does it run on Linux or Windows?<a class="anchor" href="#does-it-run-on-linux-or-windows" aria-label="Link to this question"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hash"/></svg></a></h2>
+        <p class="verdict">No.</p>
+        <p>laterq is built on launchd, which is macOS only. Notifications use macOS notifications, and the installer writes to <code>~/Library/LaunchAgents</code>.</p>
+      </section>
+
+      <section class="qa" aria-labelledby="can-a-team-share-one-queue">
+        <h2 id="can-a-team-share-one-queue">Can a team share one queue?<a class="anchor" href="#can-a-team-share-one-queue" aria-label="Link to this question"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hash"/></svg></a></h2>
+        <p class="verdict">It was not built for that.</p>
+        <p>laterq was built for one machine and one owner. Remote callers are named in the policy file and limited there, but the queue, the inbox and the approvals belong to one person on one Mac.</p>
+      </section>
+
+      <section class="qa" aria-labelledby="can-i-use-it-as-is">
+        <h2 id="can-i-use-it-as-is">Can I use it as is?<a class="anchor" href="#can-i-use-it-as-is" aria-label="Link to this question"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hash"/></svg></a></h2>
+        <p>Read the scripts first. Some parts carry the original owner's setup:</p>
+        <ul class="owner-list">
+          <li><strong>Push hours.</strong> push-prs, merge-pr and deploy hold public repos during fixed hours that are written in the scripts. Change them to your own, or list repos under <code>push_anytime</code> in the policy file.</li>
+          <li><strong>The merge author check.</strong> merge-pr refuses a pull request whose author is not one GitHub login, which is written in the script. Change it to yours.</li>
+          <li><strong>The ssh-agent script.</strong> Before a push, the scripts source a helper from the owner's dotfiles if it exists. Point <code>AQ_SSH_INIT</code> at your own script, or set it empty.</li>
+          <li><strong>Git config.</strong> A prompt job's sandbox may read one folder of the owner's git config includes. If yours live elsewhere, add your folder in <code>bin/later</code>.</li>
+          <li><strong>Commit hooks.</strong> Prompt jobs run two commit-check hooks from <code>~/.claude/scripts/</code>. Those scripts are not in this repo.</li>
+          <li><strong>The <code>/inbox</code> and <code>later</code> skills.</strong> The docs describe a <code>/inbox</code> skill for approvals and a <code>later</code> skill that teaches agents the command. Neither is in this repo.</li>
+          <li><strong>Worktree root.</strong> Prompt jobs run only in folders under <code>~/dev/worktrees</code>.</li>
+        </ul>
+      </section>
+
+      <section class="qa" aria-labelledby="is-it-safe-to-let-other-agents-queue-jobs">
+        <h2 id="is-it-safe-to-let-other-agents-queue-jobs">Is it safe to let other agents queue jobs?<a class="anchor" href="#is-it-safe-to-let-other-agents-queue-jobs" aria-label="Link to this question"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hash"/></svg></a></h2>
+        <p>Any agent that can run a shell can queue a job. <code>--from</code> is a label, not a login. A prompt job is limited to its worktree, a sandbox, a short tool list and a budget cap, but it can still edit and commit there. Use <code>--review</code> or a kind with <code>review: true</code> for anything you want to read before it runs.</p>
+      </section>
+
+      <section class="qa" aria-labelledby="can-a-prompt-job-push-merge-or-deploy">
+        <h2 id="can-a-prompt-job-push-merge-or-deploy">Can a prompt job push, merge or deploy?<a class="anchor" href="#can-a-prompt-job-push-merge-or-deploy" aria-label="Link to this question"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hash"/></svg></a></h2>
+        <p class="verdict">No.</p>
+        <p>A prompt job can run only <code>git status</code>, <code>diff</code>, <code>log</code>, <code>add</code> and <code>commit</code>. Pushing, merging and deploying are separate scripts that you queue on their own.</p>
+      </section>
+
+      <section class="qa" aria-labelledby="what-does-a-web-job-see">
+        <h2 id="what-does-a-web-job-see">What does a web job see?<a class="anchor" href="#what-does-a-web-job-see" aria-label="Link to this question"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hash"/></svg></a></h2>
+        <p>A web job can only open the hosts its kind lists, but only <code>navigate</code> is checked. A link click or a redirect can still leave those hosts. The job can list every connected browser, since it has to find its own. Its browser choice is shared with your interactive Claude Code sessions, so the next session that uses Chrome may drive the job's browser until it selects its own again. Chrome must be running, with the kind's profile open and its Claude extension signed in.</p>
+      </section>
+
+      <section class="qa" aria-labelledby="what-happens-if-my-repos-hooks-need-the-network">
+        <h2 id="what-happens-if-my-repos-hooks-need-the-network">What happens if my repo's hooks need the network?<a class="anchor" href="#what-happens-if-my-repos-hooks-need-the-network" aria-label="Link to this question"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hash"/></svg></a></h2>
+        <p class="verdict">The commit fails.</p>
+        <p>A prompt job's hooks run in the sandbox, with the network off and most of your home folder unreadable. The job log shows the hook's error.</p>
+      </section>
+
+      <section class="qa" aria-labelledby="what-happens-if-a-job-needs-me-mid-run">
+        <h2 id="what-happens-if-a-job-needs-me-mid-run">What happens if a job needs me mid-run?<a class="anchor" href="#what-happens-if-a-job-needs-me-mid-run" aria-label="Link to this question"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hash"/></svg></a></h2>
+        <p class="verdict">It fails or stalls.</p>
+        <p>Queued jobs run unattended.</p>
+      </section>
+
+      <section class="qa" aria-labelledby="does-it-retry-failed-jobs">
+        <h2 id="does-it-retry-failed-jobs">Does it retry failed jobs?<a class="anchor" href="#does-it-retry-failed-jobs" aria-label="Link to this question"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hash"/></svg></a></h2>
+        <p class="verdict">No.</p>
+        <p>A failed job lands in <code>failed/</code> with a notification. Queue it again if you want another try.</p>
+      </section>
+
+      <section class="qa" aria-labelledby="is-the-mcp-door-required">
+        <h2 id="is-the-mcp-door-required">Is the MCP door required?<a class="anchor" href="#is-the-mcp-door-required" aria-label="Link to this question"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hash"/></svg></a></h2>
+        <p class="verdict">No.</p>
+        <p>The queue works without it. The door needs Docker and a Cloudflare Access app and tunnel that you set up yourself.</p>
+      </section>
+
+      <section class="qa" aria-labelledby="what-is-the-licence">
+        <h2 id="what-is-the-licence">What is the licence?<a class="anchor" href="#what-is-the-licence" aria-label="Link to this question"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-hash"/></svg></a></h2>
+        <p class="verdict">MIT.</p>
+      </section>
+    </div>
+    <div class="end-left">
+      <a class="btn" href="https://github.com/RonenMars/laterq">Read the code on GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-external-link"/></svg></a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer on-night">
+  <div class="wrap">
+    <img src="assets/laterq-logo-with-subtitle.svg" alt="laterq" width="556" height="160">
+    <nav aria-label="Footer">
+      <ul class="links">
+        <li><a href="install.html">Install</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="https://github.com/RonenMars/laterq">GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-external-link"/></svg></a></li>
+      </ul>
+    </nav>
+    <p class="license small">MIT licensed.</p>
+  </div>
+</footer>
+<div id="copy-status" class="visually-hidden" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>laterq: Run Claude Code jobs on your Mac at a set time</title>
+<meta name="description" content="A launchd queue that runs Claude Code jobs on your Mac at a set time.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F0E2E">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0F0E2E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="laterq: Run Claude Code jobs on your Mac at a set time">
+<meta property="og:description" content="A launchd queue that runs Claude Code jobs on your Mac at a set time.">
+<meta property="og:url" content="https://laterq.dev/">
+<meta property="og:image" content="https://laterq.dev/assets/img/hero-1280.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="laterq: a robot points a queue of timed job cards toward its crew, who carry the cards to be dispatched.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/archivo-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="copy.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav on-night">
+  <div class="wrap">
+    <a class="nav-home" href="index.html"><img src="assets/laterq-logo.svg" alt="laterq home" width="556" height="118"></a>
+    <nav aria-label="Main">
+      <ul class="links">
+        <li><a href="install.html">Install</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="https://github.com/RonenMars/laterq">GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-external-link"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-art on-night">
+        <picture>
+          <source media="(max-width: 639px)" type="image/avif" srcset="assets/img/hero-crop-720.avif 720w, assets/img/hero-crop.avif 1053w" sizes="calc(100vw - 40px)" width="1053" height="887">
+          <source media="(max-width: 639px)" type="image/webp" srcset="assets/img/hero-crop-720.webp 720w, assets/img/hero-crop.webp 1053w" sizes="calc(100vw - 40px)" width="1053" height="887">
+          <source media="(max-width: 639px)" srcset="assets/img/hero-crop-720.png 720w, assets/img/hero-crop.png 1053w" sizes="calc(100vw - 40px)" width="1053" height="887">
+          <source type="image/avif" srcset="assets/img/hero-1280.avif 1280w, assets/img/hero-1774.avif 1774w" sizes="(min-width: 1280px) 1184px, calc(100vw - 64px)">
+          <source type="image/webp" srcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1774.webp 1774w" sizes="(min-width: 1280px) 1184px, calc(100vw - 64px)">
+          <img src="assets/img/hero-1280.png" srcset="assets/img/hero-1280.png 1280w, assets/img/hero-1774.png 1774w" sizes="(min-width: 1280px) 1184px, calc(100vw - 64px)" width="1774" height="887" fetchpriority="high" alt="laterq: a robot points a queue of timed job cards toward its crew, who carry the cards to be dispatched.">
+        </picture>
+      </div>
+      <div class="hero-text">
+        <div class="hero-copy">
+          <h1 id="hero-title">Run Claude Code jobs on your Mac at a set time.</h1>
+          <p class="lede">laterq is a launchd queue. You queue a job, a runner picks it up when it is due, and it runs without a live session. An optional MCP door lets a remote Claude queue jobs through Cloudflare Access.</p>
+        </div>
+        <div class="hero-cta">
+          <a class="btn" href="https://github.com/RonenMars/laterq">Read the code on GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-external-link"/></svg></a>
+          <p class="small muted">MIT licensed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="what">
+    <div class="wrap"><div class="prose">
+      <h2 id="what">What it does</h2>
+      <p>Scheduling prompts into a running Claude Code, Codex or Cursor session is fragile. In-session cron dies with the session. Cloud routines cannot see your local worktrees or Chrome. Sending keystrokes to a terminal races with typing and permission prompts.</p>
+      <p>laterq uses a plain job queue owned by the OS instead. A launchd agent wakes every 60 seconds and runs the jobs that are due. A job whose time passed while the Mac slept runs when it wakes.</p>
+      <p>Any agent that can run a shell command can add a job: Claude Code, Codex, Cursor or you. Claude Code is the only thing that runs a prompt.</p>
+    </div></div>
+  </section>
+
+  <section class="section" aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how">How it works</h2>
+      <p class="rail"><strong class="visually-hidden">Schedule → queue → dispatch.</strong><span class="rail-visual" aria-hidden="true">Schedule<svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow-right"/></svg>queue<svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow-right"/></svg>dispatch</span></p>
+      <div class="stages">
+        <div class="stage">
+          <h3>Schedule</h3>
+          <div class="stage-body">
+            <p><code>later</code> is the only way in. It queues, lists, moves and cancels jobs.</p>
+            <div class="terminal on-night cursor"><div class="term-bar"><div class="dots" aria-hidden="true"><span></span><span></span><span></span></div></div><pre><code><span class="cmd">later --at 21:15 --cwd <span class="ph">&lt;worktree&gt;</span> --from codex "review the branch and write findings to review.md"</span></code></pre></div>
+            <p><code>--at</code> takes a time or a date and time. A time that has already passed today means tomorrow. <code>--depends-on &lt;job&gt;</code> makes a job wait for another job to finish.</p>
+          </div>
+        </div>
+        <div class="stage">
+          <h3>Queue</h3>
+          <div class="stage-body">
+            <p>Each job is one shell script in a queue folder, named after its due time. <code>later</code> writes it to <code>pending/</code>, or to <code>inbox/</code> if it needs your approval first. <code>later list</code> prints the queue as JSON lines and never shows prompt text. <code>later move</code> gives a queued job a new time and keeps its dependents pointed at it. <code>later cancel</code> takes a job off the queue, and <code>--chain</code> takes its dependents with it.</p>
+          </div>
+        </div>
+        <div class="stage">
+          <h3>Dispatch</h3>
+          <div class="stage-body">
+            <p>The runner claims a due job with an atomic move, runs it, and files it under <code>done/</code> or <code>failed/</code>. Output goes to a log file per job. A failure raises a macOS notification.</p>
+            <p>Jobs for different repos run at the same time. Jobs for the same repo run one at a time, in order. At most 3 run at once by default. If a job's process dies in a crash or reboot, the next tick files it as failed, so one crash cannot block a repo.</p>
+            <p>Every step appends one line to an activity log. A report job can email you a summary of finished jobs twice a day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="types">
+    <div class="wrap">
+      <h2 id="types">Job types</h2>
+      <div class="cards">
+        <article class="card" aria-labelledby="t-prompt">
+          <h3 id="t-prompt"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Prompt jobs</h3>
+          <div class="card-split">
+            <div>
+              <p>A prompt that Claude Code runs headless in one of your git worktrees. It can read, edit and write files in that worktree, and run <code>git status</code>, <code>diff</code>, <code>log</code>, <code>add</code> and <code>commit</code>. Nothing else.</p>
+            </div>
+            <div>
+              <p>Each prompt job runs with a fixed limit set:</p>
+              <ul class="squares">
+                <li>User and project settings are not loaded, so your own allow rules cannot widen the run.</li>
+                <li>No MCP servers.</li>
+                <li>File tools are allowed only inside the worktree.</li>
+                <li>Every shell command runs in a sandbox, with the network off (only the local ssh-agent socket is reachable, for signed commits) and your home folder unreadable except the worktree and git's config.</li>
+                <li>Anything not on the allowlist is denied, not prompted.</li>
+                <li>A budget cap in dollars ends the run. The default is $2 and the maximum is $5.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="card-full">A repo's own git hooks still run, inside the sandbox. Queue a prompt job only in a repo whose hooks you trust.</p>
+        </article>
+
+        <article class="card" aria-labelledby="t-kinds">
+          <h3 id="t-kinds"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><span>Kinds: <span class="id">web-test</span> and <span class="id">web-accounts</span></span></h3>
+          <div class="card-split">
+            <div>
+              <p>A kind is a prompt that gets a fixed set of Chrome tools instead of a worktree. It has no file tools and no shell.</p>
+            </div>
+            <div>
+              <ul class="squares">
+                <li><strong class="lead-id">web-test</strong> works in one named Chrome browser, on the hosts you list. The example policy lists <code>localhost</code> and <code>127.0.0.1</code>.</li>
+                <li><strong class="lead-id">web-accounts</strong> works the same way in a separate Chrome profile that is signed in only to the sites you choose. It ships with no hosts, so it is off until you list some. Every web-accounts job waits for your approval.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="card-full">A gate checks every tool call. The job must select its own browser before it can do anything else. It cannot pick another browser, and <code>navigate</code> opens only the listed hosts. A job never types a password: a sign-in page, a CAPTCHA or a JavaScript dialog stops it.</p>
+        </article>
+
+        <div class="row3">
+          <article class="card" aria-labelledby="t-merge">
+            <h3 id="t-merge"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><span class="id">merge-pr</span></h3>
+            <p>Merges one pull request, as a script, not a prompt. It checks the PR is open, not a draft and not from a fork. It rebases a branch that is behind, waits for CI, squash-merges, and then checks CI on the base branch. It never resolves conflicts, retries CI or reverts a merge. Any check that fails stops the job.</p>
+          </article>
+          <article class="card" aria-labelledby="t-push">
+            <h3 id="t-push"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><span class="id">push-prs</span></h3>
+            <p>Pushes unpushed branches from the worktrees you name and opens their pull requests. It needs an explicit scope, so a queued job cannot sweep every branch. It skips main, stacked branches, and branches whose PR is already merged or closed. It never merges or deploys.</p>
+          </article>
+          <article class="card" aria-labelledby="t-deploy">
+            <h3 id="t-deploy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><span class="id">deploy</span></h3>
+            <p>Runs one command that your policy file names, in the folder it names. A deploy is never a prompt and never a model. The queued job holds a copy of the exact command, so editing the policy later does not change it. Every deploy waits for your approval.</p>
+          </article>
+        </div>
+      </div>
+      <div class="push-hours"><div class="prose">
+        <h3>Push hours</h3>
+        <p>push-prs, merge-pr and deploy can hold work on public repos during set hours. Private repos, and any repo you list under <code>push_anytime</code> in the policy file, are not held. The hours are written in the scripts; change them there to fit your own schedule.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="inbox">
+    <div class="wrap">
+      <h2 id="inbox">The inbox approval step</h2>
+      <div class="inbox-grid">
+        <div class="prose">
+          <p>A job can wait in <code>inbox/</code> instead of running when it is due. You review it with the <code>/inbox</code> skill in Claude Code, which shows the job in full and approves or rejects it. An approved job moves to the queue. A rejected one is set aside.</p>
+          <p>Why it exists: <code>--from</code> is a label, not a login. Any agent that can run a shell can queue a job, including one that has been prompt-injected. The limits on a prompt job bound what it can do. They do not stop it being queued. The inbox puts a person between "queued" and "run" for the jobs that matter.</p>
+        </div>
+        <div class="panel">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-inbox"/></svg>
+          <p>These always wait in the inbox:</p>
+          <ul class="squares">
+            <li>Every deploy.</li>
+            <li>Every job of a kind whose policy entry says <code>review: true</code>, such as web-accounts.</li>
+            <li>Every job a remote caller queues, unless that caller's policy entry says <code>review: false</code>.</li>
+            <li>Any job queued with <code>--review</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="door">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="door">The MCP door</h2>
+        <p>The door lets a remote Claude queue jobs on your Mac. It is an MCP server over HTTP, behind Cloudflare Access.</p>
+        <p><code>later</code> stays the only producer. The door only writes request files. A separate intake step on the Mac checks each request again and turns it into a <code>later</code> call.</p>
+        <p>What protects it:</p>
+      </div>
+      <ol class="layers">
+        <li class="layer"><strong>Cloudflare Access</strong> refuses a request without a valid service token or a signed-in session before it reaches the Mac.</li>
+        <li class="connector" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow-down"/></svg></li>
+        <li class="layer"><strong>The door</strong> checks the Access token's signature, issuer, audience and expiry, and refuses anyone the policy file does not name.</li>
+        <li class="connector" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow-down"/></svg></li>
+        <li class="layer"><strong>The container</strong> has no shell, a read-only root and no capabilities, and listens only on <code>127.0.0.1</code>. It sees one folder of requests and answers. It does not see the queue, the policy or any credentials.</li>
+        <li class="connector" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow-down"/></svg></li>
+        <li class="layer"><strong>Intake</strong> verifies the token again and maps the caller to one entry in the policy file. That entry says which job types the caller may queue and how much it may spend.</li>
+      </ol>
+      <div class="prose">
+        <p>The door offers five tools: <code>queue_job</code>, <code>list_jobs</code>, <code>show_job</code>, <code>move_job</code> and <code>cancel_job</code>. It does not queue deploys.</p>
+        <p>Claude Code can connect with a service token. claude.ai can connect as a custom connector, signing in through Access.</p>
+        <p>To shut the door, stop its container or revoke the token in Cloudflare.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" aria-label="Get the code">
+    <div class="wrap">
+      <div class="rail-visual" aria-hidden="true">Schedule<svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow-right"/></svg>queue<svg class="icon" viewBox="0 0 24 24"><use href="#i-arrow-right"/></svg>dispatch</div>
+      <a class="btn" href="https://github.com/RonenMars/laterq">Read the code on GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-external-link"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer on-night">
+  <div class="wrap">
+    <img src="assets/laterq-logo-with-subtitle.svg" alt="laterq" width="556" height="160">
+    <nav aria-label="Footer">
+      <ul class="links">
+        <li><a href="install.html">Install</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="https://github.com/RonenMars/laterq">GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-external-link"/></svg></a></li>
+      </ul>
+    </nav>
+    <p class="license small">MIT licensed.</p>
+  </div>
+</footer>
+<div id="copy-status" class="visually-hidden" aria-live="polite"></div>
+</body>
+</html>
