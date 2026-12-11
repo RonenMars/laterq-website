@@ -89,7 +89,7 @@ Each prompt job runs with a fixed limit set:
 - User and project settings are not loaded, so your own allow rules cannot widen the run.
 - No MCP servers.
 - File tools are allowed only inside the worktree.
-- Every shell command runs in a sandbox, with the network off and your home folder unreadable except the worktree and git's config.
+- Every shell command runs in a sandbox, with the network off (only the local ssh-agent socket is reachable, for signed commits) and your home folder unreadable except the worktree and git's config.
 - Anything not on the allowlist is denied, not prompted.
 - A budget cap in dollars ends the run. The default is $2 and the maximum is $5.
 
