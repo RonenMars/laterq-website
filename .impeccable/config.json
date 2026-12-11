@@ -1,0 +1,30 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "faq.html",
+          "index.html",
+          "install.html"
+        ],
+        "createdAt": "2026-12-11T21:54:44.526Z",
+        "reason": "DESIGN.md licenses the neon glow on the terminal cursor only"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "faq.html",
+          "index.html",
+          "install.html"
+        ],
+        "createdAt": "2026-12-11T21:54:44.558Z",
+        "reason": "full-bleed sections; .wrap supplies the side inset (20-128px), verified in screenshots at 320-1440"
+      }
+    ]
+  }
+}
